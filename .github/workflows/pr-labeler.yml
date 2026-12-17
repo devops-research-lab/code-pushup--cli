@@ -1,9 +1,4 @@
 name: PR Labeler
-
-on:
-  pull_request_target:
-    types: [opened, synchronize]
-
 jobs:
   label:
     name: Add PR labels
@@ -13,9 +8,11 @@ jobs:
       pull-requests: write
       issues: write
     steps:
-      - name: Checkout the repository
-        uses: actions/checkout@v4
-      - uses: actions/labeler@v5
-        with:
-          repo-token: '${{ secrets.GITHUB_TOKEN }}'
-          sync-labels: true
+    - name: Checkout the repository
+      uses: actions/checkout@v4
+    - uses: actions/labeler@v5
+      with:
+        repo-token: ${{ secrets.GITHUB_TOKEN }}
+        sync-labels: true
+'on':
+  workflow_dispatch: null
